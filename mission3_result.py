@@ -34,34 +34,30 @@ for marks in mark_list:
         highest_person = i
     i += 1
 
-for i in range(total_student):
-    name = name_list[i]
-    marks = mark_list[i]
+print(f"Student_Name Marks_Obtained Grade GPA")
+print("--------------------------------------------------")
+for x in range(total_student):
+    name = name_list[x]
+    marks = int(mark_list[x])
     grade = "x"
     gpa = 0.00
     if marks >= 80:
-        grade = "A+"
-        gpa = 5.00
-    elif marks >= 70 or marks < 79:
-        grade = "A"
-        gpa = 4.00
-    elif marks >= 60 or marks < 69:
-        grade = "A-"
-        gpa = 3.50
-    elif marks >= 50 or marks < 59:
-        grade = "B"
-        gpa = 3.00
-    elif marks >= 40 or marks < 49:
-        grade = "C"
-        gpa = 2.00
-    elif marks >= 33 or marks < 39:
-        grade = "D"
-        gpa = 1.00
-    elif marks >= 0 or marks < 33:
-        grade = "F"
-        gpa = 0.00
+        grade, gpa = "A+", 5.00
+    elif 70 <= marks < 80:
+        grade, gpa = "A", 4.00
+    elif 60 <= marks < 70:
+        grade, gpa = "A-", 3.50
+    elif 50 <= marks < 60:
+        grade, gpa = "B", 3.00
+    elif 40 <= marks < 50:
+        grade, gpa = "C", 2.00
+    elif 33 <= marks < 40:
+        grade, gpa = "D", 1.00
+    else:
+        grade, gpa = "F", 0.00
 
-    print(f"{name:<10} {marks:>3} {grade:<2} {gpa:.2f}")
+    print(f"{name:<10} {marks:^15} {grade:<5} {gpa:.2f}")
+print("--------------------------------------------------")
 
 print(
     f"Total Marks: {total_number} and {name_list[highest_person]} got Highest Mark: {highest_number}")
